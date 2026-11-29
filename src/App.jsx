@@ -1,123 +1,64 @@
-import { useState } from "react";
-import heroImg from "./assets/hero.png";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "./assets/vite.svg";
+import heroImg from "./assets/hero.jpg";
 import "./App.css";
 
-function App() {
-  const [count, setCount] = useState(0);
-
+function NavBar() {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <section>
-            <h1>My First React App on Vite</h1>
-          </section>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <nav className="navbar">
+      <a href="/" className="brand" aria-label="Home">
+        hh.
+      </a>
+      <div className="nav-actions">
+        <a href="/login" className="button button-outline">
+          Log in
+        </a>
+        <a href="/signup" className="button button-dark">
+          Sign up
+        </a>
+      </div>
+    </nav>
+  );
+}
 
-      <div className="ticks"></div>
+function HeroSection() {
+  return (
+    <main className="hero">
+      <div className="hero-copy">
+        <h1>
+          Stay
+          <br />
+          Informed,
+          <br />
+          Stay Inspired
+        </h1>
+        <p>
+          Discover a World of Knowledge at Your Fingertips. Your Daily Dose of
+          Inspiration and Information.
+        </p>
+      </div>
+      <img className="hero-image" src={heroImg} alt="A person with a cat outdoors" />
+      <div className="author">
+        <p className="eyebrow">- Author</p>
+        <h2>Thompson P.</h2>
+        <p>
+          I am a pet enthusiast and freelance writer who specializes in animal
+          behavior and care. With a deep love for cats, I enjoy sharing insights
+          on feline companionship and wellness.
+        </p>
+        <p>
+          When I&apos;m not writing, I spend time volunteering at my local animal
+          shelter, helping cats find loving homes.
+        </p>
+      </div>
+    </main>
+  );
+}
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+function App() {
+  return (
+    <div className="page">
+      <NavBar />
+      <HeroSection />
+    </div>
   );
 }
 
