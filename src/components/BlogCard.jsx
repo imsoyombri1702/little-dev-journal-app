@@ -1,0 +1,29 @@
+
+function BlogCard({ image, category, title, description, author, date }) {
+  return (
+    <article className="blog-card">
+      <a href="#" className="blog-card-image">
+        <img className="blog-card-photo" src={image} alt={title} />
+      </a>
+      <div className="blog-card-content">
+        <span className="blog-card-category">{category}</span>
+        <a href="#">
+          <h2 className="blog-card-title">{title}</h2>
+        </a>
+        <p className="blog-card-description">{description}</p>
+        <div className="blog-card-meta text-sm">
+          <img
+            className="blog-card-avatar"
+            src="https://res.cloudinary.com/dcbpjtd1r/image/upload/v1728449784/my-blog-post/xgfy0xnvyemkklcqodkg.jpg"
+            alt={author}
+          />
+          <span className="blog-card-author">{author}</span>
+          <span className="blog-card-separator">|</span>
+          <span className="blog-card-date">{date}</span>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+export default BlogCard;

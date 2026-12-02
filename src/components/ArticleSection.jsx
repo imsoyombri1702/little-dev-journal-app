@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { ChevronDown, Search } from "lucide-react";
+import BlogCard from "./BlogCard";
+import { blogPosts } from "../data/blogPosts";
 
 const categories = ["Highlight", "Cat", "Inspiration", "General"];
 
@@ -55,6 +57,27 @@ function ArticleSection() {
           </div>
         </div>
       </div>
+
+      <div className="article-grid mt-4 grid grid-cols-1 gap-6 md:grid-cols-2">
+        {blogPosts
+          .filter(
+            (post) =>
+              selectedCategory === "Highlight" ||
+              post.category === selectedCategory,
+          )
+          .map((post) => (
+            <BlogCard
+              key={post.id}
+              image={post.image}
+              category={post.category}
+              title={post.title}
+              description={post.description}
+              author={post.author}
+              date={post.date}
+            />
+          ))}
+      </div>
+      {/* <p className="article-view-more">View more</p> */}
     </section>
   );
 }
