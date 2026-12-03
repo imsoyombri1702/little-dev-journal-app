@@ -14,6 +14,7 @@
 /* Navigation */
 
 .navbar {
+  width: auto;
   position: relative;
   min-height: 80px;
   padding: 0 var(--spacing-xl);
@@ -27,20 +28,6 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-sm);
-}
-
-@media (min-width: 761px) {
-  .navbar::after {
-    position: absolute;
-    left: 50%;
-    bottom: 0;
-    width: 100vw;
-    height: 1px;
-    background-color: var(--color-border);
-    content: "";
-    pointer-events: none;
-    transform: translateX(-50%);
-  }
 }
 
 .brand {
@@ -335,7 +322,7 @@
   font-weight: var(--font-semibold);
   line-height: 1.4;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+
 }
 
 .blog-card-content > a:hover .blog-card-title {
@@ -350,7 +337,7 @@
   font-size: clamp(16px, 1.55vw, 22px);
   line-height: 1.5;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+
 }
 
 .blog-card-meta {
@@ -404,8 +391,6 @@
   width: auto;
   min-height: 144px;
   margin-top: clamp(48px, 8vw, 112px);
-  margin-right: calc(50% - 50vw);
-  margin-left: calc(50% - 50vw);
   padding: var(--spacing-md) clamp(var(--spacing-lg), 8vw, 120px);
   display: flex;
   align-items: center;
@@ -470,6 +455,7 @@
 
 @media (min-width: 761px) {
   .page {
+    width: 100%;
     min-height: 100%;
     margin-top: 0;
     margin-bottom: 0;
