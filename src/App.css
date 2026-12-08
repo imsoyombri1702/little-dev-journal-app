@@ -263,6 +263,13 @@
   gap: var(--spacing-lg) var(--spacing-md);
 }
 
+.article-empty-state {
+  grid-column: 1 / -1;
+  margin: var(--spacing-xl) 0;
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
 .blog-card {
   min-width: 0;
   display: flex;

@@ -7,6 +7,23 @@ const categories = ["Highlight", "Cat", "Inspiration", "General"];
 
 function ArticleSection() {
   const [selectedCategory, setSelectedCategory] = useState("Highlight");
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const filteredPosts = blogPosts.filter((post) => {
+    const matchesCategory =
+      selectedCategory === "Highlight" || post.category === selectedCategory;
+    const searchableText = [
+      post.title,
+      post.description,
+      post.category,
+      post.author,
+    ]
+      .join(" ")
+      .toLowerCase();
+
+    return matchesCategory && searchableText.includes(normalizedQuery);
+  });
 
   return (
     <section className="article-section" aria-labelledby="article-section-title">
@@ -35,7 +52,12 @@ function ArticleSection() {
 
         <label className="article-search">
           <span className="visually-hidden">Search articles</span>
-          <input type="search" placeholder="Search" />
+          <input
+            type="search"
+            placeholder="Search"
+            value={searchQuery}
+            onChange={(event) => setSearchQuery(event.target.value)}
+          />
           <Search className="article-search-icon" aria-hidden="true" />
         </label>
 
@@ -59,13 +81,8 @@ function ArticleSection() {
       </div>
 
       <div className="article-grid mt-4 grid grid-cols-1 gap-6 md:grid-cols-2">
-        {blogPosts
-          .filter(
-            (post) =>
-              selectedCategory === "Highlight" ||
-              post.category === selectedCategory,
-          )
-          .map((post) => (
+        {filteredPosts.length > 0 ? (
+          filteredPosts.map((post) => (
             <BlogCard
               key={post.id}
               image={post.image}
@@ -75,9 +92,13 @@ function ArticleSection() {
               author={post.author}
               date={post.date}
             />
-          ))}
+          ))
+        ) : (
+          <p className="article-empty-state" role="status">
+            No articles found.
+          </p>
+        )}
       </div>
-      {/* <p className="article-view-more">View more</p> */}
     </section>
   );
 }
