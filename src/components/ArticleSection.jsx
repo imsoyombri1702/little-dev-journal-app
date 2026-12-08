@@ -1,7 +1,14 @@
 import { useState } from "react";
-import { ChevronDown, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import BlogCard from "./BlogCard";
 import { blogPosts } from "../data/blogPosts";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "./ui/select";
 
 const categories = ["Highlight", "Cat", "Inspiration", "General"];
 
@@ -41,6 +48,7 @@ function ArticleSection() {
                   : "article-category"
               }
               type="button"
+              disabled={category === selectedCategory}
               aria-pressed={category === selectedCategory}
               onClick={() => setSelectedCategory(category)}
               key={category}
@@ -62,21 +70,22 @@ function ArticleSection() {
         </label>
 
         <div className="article-mobile-category">
-          <label htmlFor="article-category">Category</label>
-          <div className="article-select">
-            <select
-              id="article-category"
-              value={selectedCategory}
-              onChange={(event) => setSelectedCategory(event.target.value)}
-            >
+          <span className="visually-hidden">Category</span>
+          <Select
+            value={selectedCategory}
+            onValueChange={setSelectedCategory}
+          >
+            <SelectTrigger aria-label="Select article category">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
               {categories.map((category) => (
-                <option key={category} value={category}>
+                <SelectItem key={category} value={category}>
                   {category}
-                </option>
+                </SelectItem>
               ))}
-            </select>
-            <ChevronDown className="article-select-icon" aria-hidden="true" />
-          </div>
+            </SelectContent>
+          </Select>
         </div>
       </div>
 
