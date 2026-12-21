@@ -1,5 +1,12 @@
 
 function BlogCard({ image, category, title, description, author, date }) {
+  const formattedDate = new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(date));
+
   return (
     <article className="blog-card">
       <a href="#" className="blog-card-image">
@@ -19,7 +26,7 @@ function BlogCard({ image, category, title, description, author, date }) {
           />
           <span className="blog-card-author">{author}</span>
           <span className="blog-card-separator">|</span>
-          <span className="blog-card-date">{date}</span>
+          <span className="blog-card-date">{formattedDate}</span>
         </div>
       </div>
     </article>

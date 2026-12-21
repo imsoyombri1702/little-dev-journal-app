@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import axios from "axios";
 import { Search } from "lucide-react";
 import BlogCard from "./BlogCard";
-import { blogPosts } from "../data/blogPosts";
 import {
   Select,
   SelectContent,
@@ -15,22 +15,88 @@ const categories = ["Highlight", "Cat", "Inspiration", "General"];
 function ArticleSection() {
   const [selectedCategory, setSelectedCategory] = useState("Highlight");
   const [searchQuery, setSearchQuery] = useState("");
-
-  const normalizedQuery = searchQuery.trim().toLowerCase();
-  const filteredPosts = blogPosts.filter((post) => {
-    const matchesCategory =
-      selectedCategory === "Highlight" || post.category === selectedCategory;
-    const searchableText = [
-      post.title,
-      post.description,
-      post.category,
-      post.author,
-    ]
-      .join(" ")
-      .toLowerCase();
-
-    return matchesCategory && searchableText.includes(normalizedQuery);
+  const [result, setResult] = useState({
+    requestKey: null,
+    posts: [],
+    error: "",
   });
+  const [isLoading, setIsLoading] = useState(false);
+  const requestKey = JSON.stringify([selectedCategory, searchQuery]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const params = { page: 1 };
+    const keyword = searchQuery.trim();
+
+    if (selectedCategory !== "Highlight") {
+      params.category = selectedCategory;
+    }
+
+    if (keyword) {
+      params.keyword = keyword;
+    }
+
+    async function fetchPosts() {
+      setIsLoading(true);
+
+      try {
+        const { data } = await axios.get(
+          "https://blog-post-project-api.vercel.app/posts",
+          {
+            params,
+            signal: controller.signal,
+          },
+        );
+
+        if (controller.signal.aborted) {
+          return;
+        }
+
+        if (!Array.isArray(data.posts)) {
+          throw new Error("The posts API returned an invalid response.");
+        }
+
+        const seenPosts = new Set();
+        const uniquePosts = data.posts.filter((post) => {
+          const postKey = `${post.category.trim()}:${post.title.trim()}`
+            .toLocaleLowerCase();
+
+            
+          if (seenPosts.has(postKey)) {
+            return false;
+          }
+
+          seenPosts.add(postKey);
+          return true;
+        });
+
+        setResult({ requestKey, posts: uniquePosts, error: "" });
+      } catch (requestError) {
+        if (axios.isCancel(requestError) || controller.signal.aborted) {
+          return;
+        }
+
+        console.error("Failed to load articles:", requestError);
+        setResult({
+          requestKey,
+          posts: [],
+          error: "Unable to load articles. Please try again.",
+        });
+      } finally {
+        if (!controller.signal.aborted) {
+          setIsLoading(false);
+        }
+      }
+    }
+
+    fetchPosts();
+
+    return () => controller.abort();
+  }, [selectedCategory, searchQuery, requestKey]);
+
+  const showLoading = isLoading || result.requestKey !== requestKey;
+  const posts = showLoading ? [] : result.posts;
+  const error = showLoading ? "" : result.error;
 
   return (
     <section className="article-section" aria-labelledby="article-section-title">
@@ -90,8 +156,16 @@ function ArticleSection() {
       </div>
 
       <div className="article-grid mt-4 grid grid-cols-1 gap-6 md:grid-cols-2">
-        {filteredPosts.length > 0 ? (
-          filteredPosts.map((post) => (
+        {showLoading ? (
+          <p className="article-empty-state" role="status">
+            Loading...
+          </p>
+        ) : error ? (
+          <p className="article-empty-state" role="alert">
+            {error}
+          </p>
+        ) : posts.length > 0 ? (
+          posts.map((post) => (
             <BlogCard
               key={post.id}
               image={post.image}
