@@ -5,12 +5,18 @@ import { Footer } from "./components/Footer";
 import ArticleSection from "./components/ArticleSection";
 import NotFoundPage from "./components/NotFoundPage";
 import PostPage from "./components/PostPage";
+import AuthPage from "./components/AuthPage";
 import { Toaster } from "sonner";
 
 function App() {
   const pathname = window.location.pathname.replace(/\/+$/, "") || "/";
   const postMatch = pathname.match(/^\/post\/([^/]+)$/);
   const isHomePage = pathname === "/";
+  const authMode = {
+    "/signup": "signup",
+    "/signup/success": "success",
+    "/login": "login",
+  }[pathname];
 
   return (
     <div className="page">
@@ -22,6 +28,8 @@ function App() {
         </>
       ) : postMatch ? (
         <PostPage postId={postMatch[1]} />
+      ) : authMode ? (
+        <AuthPage mode={authMode} />
       ) : (
         <NotFoundPage />
       )}
