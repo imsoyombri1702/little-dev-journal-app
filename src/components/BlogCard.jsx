@@ -1,20 +1,21 @@
 
-function BlogCard({ image, category, title, description, author, date }) {
+function BlogCard({ id, image, category, title, description, author, date }) {
   const formattedDate = new Intl.DateTimeFormat("en-GB", {
     day: "numeric",
     month: "long",
     year: "numeric",
     timeZone: "UTC",
   }).format(new Date(date));
+  const postUrl = `/post/${encodeURIComponent(id)}`;
 
   return (
     <article className="blog-card">
-      <a href="#" className="blog-card-image">
+      <a href={postUrl} className="blog-card-image" aria-label={`Read ${title}`}>
         <img className="blog-card-photo" src={image} alt={title} />
       </a>
       <div className="blog-card-content">
         <span className="blog-card-category">{category}</span>
-        <a href="#">
+        <a href={postUrl}>
           <h2 className="blog-card-title">{title}</h2>
         </a>
         <p className="blog-card-description">{description}</p>
