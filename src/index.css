@@ -290,3 +290,79 @@ img {
     @apply font-sans;
   }
 }
+
+.markdown {
+  max-width: 760px;
+  margin: var(--spacing-xl) auto 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: 1.8;
+}
+
+.markdown > * + * {
+  margin-top: var(--spacing-md);
+}
+
+.markdown h1,
+.markdown h2,
+.markdown h3,
+.markdown h4 {
+  margin-top: var(--spacing-xl);
+  color: var(--color-text-primary);
+  font-family: var(--font-heading);
+  font-weight: var(--font-semibold);
+  line-height: 1.4;
+}
+
+.markdown h1 {
+  font-size: var(--font-size-2xl);
+}
+
+.markdown h2 {
+  font-size: var(--font-size-lg);
+}
+
+.markdown h3,
+.markdown h4 {
+  font-size: var(--font-size-base);
+}
+
+.markdown ul,
+.markdown ol {
+  padding-left: var(--spacing-xl);
+}
+
+.markdown li + li {
+  margin-top: var(--spacing-xs);
+}
+
+.markdown blockquote {
+  padding-left: var(--spacing-md);
+  border-left: 3px solid var(--color-accent);
+  color: var(--color-text-muted);
+}
+
+.markdown a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.markdown code {
+  padding: 0.15em 0.35em;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-secondary);
+  font-family: var(--font-code);
+}
+
+.markdown pre {
+  padding: var(--spacing-md);
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-secondary);
+}
+
+.markdown pre code {
+  padding: 0;
+  background: transparent;
+}
