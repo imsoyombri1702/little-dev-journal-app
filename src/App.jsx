@@ -5,6 +5,7 @@ import { Footer } from "./components/Footer";
 import ArticleSection from "./components/ArticleSection";
 import NotFoundPage from "./components/NotFoundPage";
 import PostPage from "./components/PostPage";
+import { Toaster } from "sonner";
 
 function App() {
   const pathname = window.location.pathname.replace(/\/+$/, "") || "/";
@@ -25,6 +26,7 @@ function App() {
         <NotFoundPage />
       )}
       <Footer />
+      <Toaster position="bottom-right" richColors closeButton />
     </div>
   );
 }

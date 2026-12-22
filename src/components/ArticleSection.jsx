@@ -97,6 +97,7 @@ function ArticleSection() {
   const showLoading = isLoading || result.requestKey !== requestKey;
   const posts = showLoading ? [] : result.posts;
   const error = showLoading ? "" : result.error;
+  const keyword = searchQuery.trim();
 
   return (
     <section className="article-section" aria-labelledby="article-section-title">
@@ -124,16 +125,54 @@ function ArticleSection() {
           ))}
         </nav>
 
-        <label className="article-search">
-          <span className="visually-hidden">Search articles</span>
+        <div className="article-search">
+          <label className="visually-hidden" htmlFor="article-search-input">
+            Search articles
+          </label>
           <input
+            id="article-search-input"
             type="search"
             placeholder="Search"
             value={searchQuery}
+            aria-autocomplete="list"
+            aria-expanded={Boolean(keyword)}
+            aria-controls={keyword ? "article-search-results" : undefined}
             onChange={(event) => setSearchQuery(event.target.value)}
           />
           <Search className="article-search-icon" aria-hidden="true" />
-        </label>
+          {keyword && (
+            <div
+              className="article-search-results"
+              id="article-search-results"
+              role="region"
+              aria-label="Search results"
+            >
+              {showLoading ? (
+                <p className="article-search-message" role="status">
+                  Searching...
+                </p>
+              ) : error ? (
+                <p className="article-search-message" role="alert">
+                  Search is unavailable. Please try again.
+                </p>
+              ) : posts.length > 0 ? (
+                posts.map((post) => (
+                  <a
+                    className="article-search-result"
+                    href={`/post/${encodeURIComponent(post.id)}`}
+                    key={post.id}
+                  >
+                    {post.title}
+                  </a>
+                ))
+              ) : (
+                <p className="article-search-message" role="status">
+                  No matching articles.
+                </p>
+              )}
+            </div>
+          )}
+        </div>
 
         <div className="article-mobile-category">
           <span className="visually-hidden">Category</span>

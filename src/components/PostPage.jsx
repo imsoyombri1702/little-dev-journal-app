@@ -3,6 +3,7 @@ import axios from "axios";
 import ReactMarkdown from "react-markdown";
 import { Copy, Heart, X } from "lucide-react";
 import { AlertDialog } from "@base-ui/react/alert-dialog";
+import { toast } from "sonner";
 import NotFoundPage from "./NotFoundPage";
 
 const apiUrl = "https://blog-post-project-api.vercel.app/posts";
@@ -30,7 +31,6 @@ function PostPage({ postId }) {
   });
   const [retryCount, setRetryCount] = useState(0);
   const [isLoginDialogOpen, setIsLoginDialogOpen] = useState(false);
-  const [copyFeedback, setCopyFeedback] = useState("");
 
   useEffect(() => {
     const controller = new AbortController();
@@ -114,10 +114,14 @@ function PostPage({ postId }) {
   async function copyArticleLink() {
     try {
       await navigator.clipboard.writeText(window.location.href);
-      setCopyFeedback("Link copied.");
+      toast.success("Copied!", {
+        description: "This article has been copied to your clipboard.",
+      });
     } catch (copyError) {
       console.error("Failed to copy article link:", copyError);
-      setCopyFeedback("Unable to copy link.");
+      toast.error("Unable to copy link", {
+        description: "Please check your browser's clipboard permissions.",
+      });
     }
   }
 
@@ -130,7 +134,7 @@ function PostPage({ postId }) {
   const shareLinks = [
     {
       label: "Facebook",
-      href: `https://www.facebook.com/sharer/sharer.php?u=${encodedPageUrl}`,
+      href: `https://www.facebook.com/share.php?u=${encodedPageUrl}`,
       text: "f",
     },
     {
@@ -139,8 +143,8 @@ function PostPage({ postId }) {
       text: "in",
     },
     {
-      label: "X",
-      href: `https://twitter.com/intent/tweet?url=${encodedPageUrl}`,
+      label: "Twitter/X",
+      href: `https://www.twitter.com/share?&url=${encodedPageUrl}`,
       text: "X",
     },
   ];
@@ -167,79 +171,6 @@ function PostPage({ postId }) {
               <ReactMarkdown>{post.content}</ReactMarkdown>
             </div>
 
-            <section
-              className="post-engagement"
-              aria-label="Article reactions"
-            >
-              <div className="post-actions">
-                <button
-                  className="post-action-button"
-                  type="button"
-                  onClick={promptLogin}
-                  aria-label={`Like this article. ${post.likes ?? 0} likes`}
-                >
-                  <Heart aria-hidden="true" />
-                  <span>{post.likes ?? 0}</span>
-                </button>
-                <div className="post-share-actions">
-                  <button
-                    className="post-share-copy"
-                    type="button"
-                    onClick={copyArticleLink}
-                  >
-                    <Copy aria-hidden="true" />
-                    <span>Copy</span>
-                  </button>
-                  <div
-                    className="post-share-links"
-                    role="group"
-                    aria-label="Share article"
-                  >
-                    {shareLinks.map((link) => (
-                      <a
-                        className="post-share-link"
-                        href={link.href}
-                        key={link.label}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={`Share on ${link.label}`}
-                      >
-                        {link.text}
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {copyFeedback && (
-                <p className="post-copy-feedback" role="status">
-                  {copyFeedback}
-                </p>
-              )}
-
-              <div className="post-comments">
-                <h2>Comment</h2>
-                <form
-                  className="post-comment-form"
-                  onSubmit={handleCommentSubmit}
-                >
-                  <textarea
-                    className="post-comment-field"
-                    aria-label="Your comment"
-                    placeholder="What are your thoughts?"
-                    rows={3}
-                    readOnly
-                    onClick={promptLogin}
-                  />
-                  <button
-                    className="post-comment-submit"
-                    type="submit"
-                  >
-                    Send
-                  </button>
-                </form>
-              </div>
-            </section>
           </div>
 
           <aside className="post-author-card" aria-label="About the author">
@@ -264,6 +195,74 @@ function PostPage({ postId }) {
               animal shelter, helping cats find loving homes.
             </p>
           </aside>
+
+          <section
+            className="post-engagement"
+            aria-label="Article reactions"
+          >
+            <div className="post-actions">
+              <button
+                className="post-action-button"
+                type="button"
+                onClick={promptLogin}
+                aria-label={`Like this article. ${post.likes ?? 0} likes`}
+              >
+                <Heart aria-hidden="true" />
+                <span>{post.likes ?? 0}</span>
+              </button>
+              <div className="post-share-actions">
+                <button
+                  className="post-share-copy"
+                  type="button"
+                  onClick={copyArticleLink}
+                >
+                  <Copy aria-hidden="true" />
+                  <span className="post-share-copy-desktop-label">Copy</span>
+                  <span className="post-share-copy-mobile-label">
+                    Copy link
+                  </span>
+                </button>
+                <div
+                  className="post-share-links"
+                  role="group"
+                  aria-label="Share article"
+                >
+                  {shareLinks.map((link) => (
+                    <a
+                      className="post-share-link"
+                      href={link.href}
+                      key={link.label}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Share on ${link.label}`}
+                    >
+                      {link.text}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="post-comments">
+              <h2>Comment</h2>
+              <form
+                className="post-comment-form"
+                onSubmit={handleCommentSubmit}
+              >
+                <textarea
+                  className="post-comment-field"
+                  aria-label="Your comment"
+                  placeholder="What are your thoughts?"
+                  rows={3}
+                  readOnly
+                  onClick={promptLogin}
+                />
+                <button className="post-comment-submit" type="submit">
+                  Send
+                </button>
+              </form>
+            </div>
+          </section>
         </div>
       </article>
 
