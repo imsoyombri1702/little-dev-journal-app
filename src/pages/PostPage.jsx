@@ -4,24 +4,10 @@ import ReactMarkdown from "react-markdown";
 import { Copy, Heart, X } from "lucide-react";
 import { AlertDialog } from "@base-ui/react/alert-dialog";
 import { toast } from "sonner";
+import { formatPostDate } from "../lib/date";
 import NotFoundPage from "./NotFoundPage";
 
 const apiUrl = "https://blog-post-project-api.vercel.app/posts";
-
-function formatDate(date) {
-  const parsedDate = new Date(date);
-
-  if (Number.isNaN(parsedDate.getTime())) {
-    return "";
-  }
-
-  return new Intl.DateTimeFormat("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(parsedDate);
-}
 
 function PostPage({ postId }) {
   const [requestState, setRequestState] = useState({
@@ -105,7 +91,7 @@ function PostPage({ postId }) {
   }
 
   const post = requestState.post;
-  const formattedDate = formatDate(post.date);
+  const formattedDate = formatPostDate(post.date);
 
   function promptLogin() {
     setIsLoginDialogOpen(true);
@@ -170,7 +156,6 @@ function PostPage({ postId }) {
             <div className="markdown">
               <ReactMarkdown>{post.content}</ReactMarkdown>
             </div>
-
           </div>
 
           <aside className="post-author-card" aria-label="About the author">
@@ -196,10 +181,7 @@ function PostPage({ postId }) {
             </p>
           </aside>
 
-          <section
-            className="post-engagement"
-            aria-label="Article reactions"
-          >
+          <section className="post-engagement" aria-label="Article reactions">
             <div className="post-actions">
               <button
                 className="post-action-button"

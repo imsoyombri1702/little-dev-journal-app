@@ -8,26 +8,31 @@ function DropdownMenuTrigger({ className, ...props }) {
   return (
     <MenuPrimitive.Trigger
       data-slot="dropdown-menu-trigger"
-      className={["mobile-menu-trigger", className].filter(Boolean).join(" ")}
+      className={className || "mobile-menu-trigger"}
       {...props}
     />
   );
 }
 
-function DropdownMenuContent({ children, className, ...props }) {
+function DropdownMenuContent({
+  children,
+  className,
+  positionerClassName,
+  align = "end",
+  sideOffset = 8,
+  ...props
+}) {
   return (
     <MenuPrimitive.Portal>
       <MenuPrimitive.Positioner
-        className="mobile-account-menu-positioner"
+        className={positionerClassName || "mobile-account-menu-positioner"}
         side="bottom"
-        align="end"
-        sideOffset={8}
+        align={align}
+        sideOffset={sideOffset}
       >
         <MenuPrimitive.Popup
           data-slot="dropdown-menu-content"
-          className={["mobile-account-menu-content", className]
-            .filter(Boolean)
-            .join(" ")}
+          className={className || "mobile-account-menu-content"}
           {...props}
         >
           {children}
@@ -41,9 +46,7 @@ function DropdownMenuItem({ className, ...props }) {
   return (
     <MenuPrimitive.Item
       data-slot="dropdown-menu-item"
-      className={["mobile-account-menu-item", className]
-        .filter(Boolean)
-        .join(" ")}
+      className={className || "mobile-account-menu-item"}
       {...props}
     />
   );

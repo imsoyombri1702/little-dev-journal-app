@@ -11,33 +11,55 @@
 
 /* ========================================
    Little Dev Journal
-   Design System: Modern Minimal
-   Color Palette: Soft Blue & Slate
+   Design System: Doodle Notebook
+   Color Palette: Ink, Cream, Sky & Coral
 ======================================== */
 
 /* Light Mode (Default) */
 :root {
+  /* Doodle Core */
+  --ink: #323232;
+  --paper-front: #fff9e6;
+  --paper-back: #e6f0ff;
+  --paper-mint: #d4f3eb;
+  --paper-yellow: #ffe66d;
+  --doodle-coral: #ff6b6b;
+  --doodle-coral-hover: #ff5252;
+  --doodle-mint: #4ecdc4;
+  --doodle-mint-hover: #3bbfb6;
+  --doodle-green: #06d6a0;
+  --doodle-focus: #2d8cf0;
+
+  --doodle-border-width: 2.5px;
+  --doodle-border: var(--doodle-border-width) solid var(--ink);
+  --doodle-border-thin: 2px solid var(--ink);
+  --sketch-radius-1: 12px 32px 12px 32px / 32px 12px 32px 12px;
+  --sketch-radius-2: 32px 12px 32px 12px / 12px 32px 12px 32px;
+  --sketch-radius-btn: 18px 6px 18px 6px / 6px 18px 6px 18px;
+
   /* Background */
-  --color-bg: #F5F8FC;
-  --color-surface: #FFFFFF;
-  --color-surface-secondary: #DCE7F2;
+  --color-bg: #fffdf5;
+  --color-surface: #ffffff;
+  --color-surface-secondary: #fff9e6;
 
   /* Primary Colors */
-  --color-primary: #607D9B;
-  --color-primary-hover: #506D8A;
-  --color-accent: #A9C4DF;
+  --color-primary: #ff6b6b;
+  --color-primary-hover: #ff5252;
+  --color-accent: #2d8cf0;
 
   /* Text Colors */
-  --color-text-primary: #29384A;
-  --color-text-secondary: #40546A;
-  --color-text-muted: #567899;
+  --color-text-primary: #323232;
+  --color-text-secondary: #4a4a4a;
+  --color-text-muted: #5c5c5c;
 
   /* Border */
-  --color-border: #DCE7F2;
+  --color-border: #323232;
 
   /* Typography */
-  --font-heading: "Poppins", sans-serif;
-  --font-body: "Poppins", sans-serif;
+  --font-heading:
+    "Comic Sans MS", "Chalkboard SE", "Marker Felt", "Gochi Hand", sans-serif;
+  --font-body:
+    "Comic Sans MS", "Chalkboard SE", "Marker Felt", "Gochi Hand", sans-serif;
   --font-code: "JetBrains Mono", monospace;
   --font-thai: "Sarabun", sans-serif;
 
@@ -76,9 +98,9 @@
   --radius-full: 9999px;
 
   /* Shadows */
-  --shadow-sm: 0 1px 3px rgba(41, 56, 74, 0.06);
-  --shadow-md: 0 4px 12px rgba(41, 56, 74, 0.08);
-  --shadow-lg: 0 8px 24px rgba(41, 56, 74, 0.10);
+  --shadow-sm: 3px 3px 0px #323232;
+  --shadow-md: 4px 4px 0px #323232;
+  --shadow-lg: 6px 6px 0px #323232;
 
   /* Layout */
   --container-max-width: 1200px;
@@ -166,6 +188,12 @@ html {
 
 body {
   background-color: var(--color-bg);
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 31px,
+    rgba(50, 50, 50, 0.045) 31px,
+    rgba(50, 50, 50, 0.045) 32px
+  );
   color: var(--color-text-primary);
   font-family: var(--font-body);
   font-weight: var(--font-semibold);
@@ -188,13 +216,13 @@ button {
 }
 
 a {
-  color: var(--color-primary);
+  color: var(--ink);
   text-decoration: none;
   transition: color var(--transition-fast);
 }
 
 a:hover {
-  color: var(--color-primary-hover);
+  color: var(--doodle-focus);
 }
 
 img {
@@ -203,8 +231,9 @@ img {
 }
 
 @theme inline {
-  --font-heading: var(--font-sans);
-  --font-sans: "Poppins", sans-serif;
+  --font-heading: var(--font-heading);
+  --font-sans:
+    "Comic Sans MS", "Chalkboard SE", "Marker Felt", "Gochi Hand", sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -284,19 +313,32 @@ img {
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
   }
   html {
-    @apply font-sans;
+    font-family: var(--font-body);
   }
 }
 
 .markdown {
-  max-width: 760px;
+  width: 100%;
   margin: var(--spacing-xl) auto 0;
+  padding: clamp(24px, 4vw, 40px);
+  border: var(--doodle-border);
+  border-radius: var(--sketch-radius-1);
+  background-color: var(--color-surface);
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 30px,
+    rgba(0, 0, 0, 0.04) 30px,
+    rgba(0, 0, 0, 0.04) 31px
+  );
+  box-shadow: var(--shadow-lg);
   color: var(--color-text-secondary);
-  font-size: var(--font-size-sm);
-  line-height: 1.8;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-regular);
+  line-height: 1.85;
 }
 
 .markdown > * + * {
@@ -308,10 +350,10 @@ img {
 .markdown h3,
 .markdown h4 {
   margin-top: var(--spacing-xl);
-  color: var(--color-text-primary);
+  color: var(--ink);
   font-family: var(--font-heading);
-  font-weight: var(--font-semibold);
-  line-height: 1.4;
+  font-weight: 900;
+  line-height: 1.35;
 }
 
 .markdown h1 {
@@ -319,12 +361,12 @@ img {
 }
 
 .markdown h2 {
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-xl);
 }
 
 .markdown h3,
 .markdown h4 {
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-lg);
 }
 
 .markdown ul,
@@ -337,32 +379,43 @@ img {
 }
 
 .markdown blockquote {
-  padding-left: var(--spacing-md);
-  border-left: 3px solid var(--color-accent);
-  color: var(--color-text-muted);
+  padding: 12px 16px;
+  border: var(--doodle-border-thin);
+  border-left: 6px solid var(--ink);
+  border-radius: var(--sketch-radius-btn);
+  background: var(--paper-yellow);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
 }
 
 .markdown a {
-  color: var(--color-primary);
+  color: var(--doodle-focus);
+  font-weight: 700;
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-underline-offset: 3px;
 }
 
 .markdown code {
-  padding: 0.15em 0.35em;
-  border-radius: var(--radius-sm);
-  background: var(--color-surface-secondary);
+  padding: 0.15em 0.4em;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  background: var(--paper-front);
+  color: var(--ink);
   font-family: var(--font-code);
+  font-size: 0.9em;
 }
 
 .markdown pre {
   padding: var(--spacing-md);
   overflow-x: auto;
-  border-radius: var(--radius-md);
-  background: var(--color-surface-secondary);
+  border: var(--doodle-border-thin);
+  border-radius: var(--sketch-radius-1);
+  background: var(--paper-back);
+  box-shadow: var(--shadow-sm);
 }
 
 .markdown pre code {
   padding: 0;
+  border: 0;
   background: transparent;
 }
