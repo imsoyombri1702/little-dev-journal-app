@@ -13,7 +13,7 @@ import { toast } from "sonner";
 import {
   markAllCurrentNotificationsRead,
   markCurrentNotificationRead,
-} from "../../lib/auth";
+} from "../../lib/auth.js";
 import { formatNotificationTime } from "../../lib/date";
 import { handleClientNavClick } from "../../lib/navigation";
 import {
