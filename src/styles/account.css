@@ -1,0 +1,457 @@
+﻿/* Account & Admin pages */
+.account-page {
+  width: min(var(--container-max-width), calc(100% - 240px));
+  margin: 48px auto 0;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  align-items: start;
+  gap: 32px;
+}
+
+.account-sidebar {
+  padding: 20px;
+  border: var(--doodle-border);
+  border-radius: var(--sketch-radius-2);
+  background-color: var(--paper-back);
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 28px,
+    rgba(0, 0, 0, 0.05) 28px,
+    rgba(0, 0, 0, 0.05) 30px
+  );
+  box-shadow: var(--shadow-lg);
+}
+
+.account-sidebar-title {
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px dashed rgba(50, 50, 50, 0.3);
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.account-sidebar-nav {
+  display: grid;
+  gap: 10px;
+}
+
+.account-sidebar-link {
+  min-height: 44px;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 2px solid transparent;
+  border-radius: var(--sketch-radius-btn);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.account-sidebar-link:hover {
+  border-color: var(--ink);
+  background: var(--paper-yellow);
+  color: var(--ink);
+  transform: translateY(-2px);
+  box-shadow: 3px 3px 0px var(--ink);
+}
+
+.account-sidebar-link.is-active {
+  border-color: var(--ink);
+  background: var(--doodle-mint);
+  color: var(--ink);
+  font-weight: 900;
+  box-shadow: 3px 3px 0px var(--ink);
+}
+
+.account-sidebar-link:focus-visible {
+  outline: 2px solid var(--doodle-focus);
+  outline-offset: 2px;
+}
+
+.account-content {
+  min-width: 0;
+  display: grid;
+  gap: 20px;
+}
+
+.account-page-heading h1 {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 4px 16px;
+  border: var(--doodle-border-thin);
+  border-radius: var(--sketch-radius-btn);
+  background: var(--paper-yellow);
+  color: var(--ink);
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 900;
+  line-height: 1.25;
+  box-shadow: var(--shadow-sm);
+  transform: rotate(-1deg);
+}
+
+.account-page-heading p {
+  color: var(--color-text-secondary);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.account-paper {
+  padding: clamp(24px, 4vw, 36px);
+  border: var(--doodle-border);
+  border-radius: var(--sketch-radius-1);
+  background-color: var(--paper-front);
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 28px,
+    rgba(0, 0, 0, 0.05) 28px,
+    rgba(0, 0, 0, 0.05) 30px
+  );
+  box-shadow: var(--shadow-lg);
+}
+
+.account-form {
+  display: grid;
+  gap: 22px;
+}
+
+.account-photo-row {
+  padding-bottom: 20px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  border-bottom: 2px dashed rgba(50, 50, 50, 0.3);
+}
+
+.account-avatar {
+  width: 96px;
+  height: 96px;
+  flex: 0 0 auto;
+  border: var(--doodle-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  object-fit: cover;
+  box-shadow: var(--shadow-md);
+}
+
+.account-photo-controls {
+  display: grid;
+  gap: 8px;
+}
+
+.account-photo-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.account-form-grid {
+  display: grid;
+  gap: 16px;
+  max-width: 480px;
+}
+
+.account-field {
+  display: grid;
+  gap: 5px;
+}
+
+.account-label {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.account-input-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.account-input {
+  width: 100%;
+  height: 46px;
+  padding: 6px 16px;
+  border: var(--doodle-border-thin);
+  border-radius: var(--sketch-radius-1);
+  background: var(--color-surface);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  box-shadow: 3px 3px 0px var(--ink);
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.account-input-with-action {
+  padding-right: 48px;
+}
+
+.account-input:hover {
+  transform: translateY(-2px);
+  box-shadow: 4px 4px 0px var(--ink);
+}
+
+.account-input:focus-visible {
+  border-color: var(--doodle-focus);
+  border-radius: var(--sketch-radius-2);
+  background: #fffdf5;
+  box-shadow: 4px 4px 0px var(--ink);
+}
+
+.account-input[aria-invalid="true"] {
+  border-color: #d93838;
+}
+
+.account-password-toggle {
+  position: absolute;
+  right: 4px;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  opacity: 0.72;
+  cursor: pointer;
+}
+
+.account-password-toggle:hover {
+  opacity: 1;
+  background: rgba(50, 50, 50, 0.08);
+}
+
+.account-password-toggle:focus-visible {
+  opacity: 1;
+  outline: 2px solid var(--doodle-focus);
+  outline-offset: -2px;
+}
+
+.account-help {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.account-field-error {
+  color: #b82222;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.account-save-status {
+  width: fit-content;
+  padding: 8px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 2px solid var(--ink);
+  border-radius: var(--sketch-radius-btn);
+  background: var(--doodle-green);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 900;
+  box-shadow: 2px 2px 0px var(--ink);
+}
+
+.account-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.account-button {
+  min-height: 44px;
+  padding: 0 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: var(--doodle-border-thin);
+  border-radius: var(--sketch-radius-btn);
+  background: var(--color-surface);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 900;
+  box-shadow: 3px 3px 0px var(--ink);
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.account-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 4px 4px 0px var(--ink);
+}
+
+.account-button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.account-button:focus-visible {
+  outline: 2px solid var(--doodle-focus);
+  outline-offset: 3px;
+}
+
+.account-upload-button {
+  background: var(--paper-yellow);
+}
+
+.account-upload-button:hover {
+  background: #ffd166;
+}
+
+.account-submit {
+  background: var(--doodle-mint);
+}
+
+.account-submit:hover {
+  background: var(--doodle-mint-hover);
+}
+
+.account-cancel {
+  background: var(--color-surface);
+}
+
+.account-cancel:hover {
+  background: var(--paper-yellow);
+}
+
+.account-text-button {
+  padding: 6px 10px;
+  border: 0;
+  background: transparent;
+  color: #b82222;
+  font-size: 14px;
+  font-weight: 900;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.account-dialog-actions {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* Admin panel */
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.admin-stat-card {
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: var(--doodle-border);
+  border-radius: var(--sketch-radius-1);
+  background: var(--paper-front);
+  box-shadow: var(--shadow-md);
+}
+
+.admin-stat-card-blue {
+  border-radius: var(--sketch-radius-2);
+  background: var(--paper-back);
+}
+
+.admin-stat-card-yellow {
+  background: var(--paper-yellow);
+}
+
+.admin-stat-icon {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border: var(--doodle-border-thin);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--ink);
+  box-shadow: 2px 2px 0px var(--ink);
+}
+
+.admin-stat-label {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.admin-stat-value {
+  color: var(--ink);
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.admin-table-title {
+  margin-bottom: 14px;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.admin-table-wrap {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 12px 10px;
+  border-bottom: 2px dashed rgba(50, 50, 50, 0.25);
+  color: var(--ink);
+}
+
+.admin-table th {
+  font-weight: 900;
+}
+
+.admin-table td {
+  font-weight: 600;
+}
+
+.admin-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border: 2px solid var(--ink);
+  border-radius: var(--sketch-radius-btn);
+  background: var(--color-surface);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.admin-badge.is-custom {
+  background: var(--doodle-green);
+}
+

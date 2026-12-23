@@ -1,0 +1,566 @@
+﻿/*
+From Uiverse.io by mamyapro123 - https://uiverse.io/mamyapro123/curvy-bear-51
+MIT License, Copyright (c) mamyapro123 (Hari Bro)
+*/
+/* Authentication */
+.auth-page {
+  width: min(var(--container-max-width), calc(100% - 48px));
+  margin: clamp(40px, 6vw, 72px) auto;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.doodle-wrapper {
+  --ink: #323232;
+  --paper-front: #fff9e6;
+  --paper-back: #e6f0ff;
+  --bg-color: #ffffff;
+  --primary-btn: #ff6b6b;
+  --primary-btn-hover: #ff5252;
+  --secondary-btn: #4ecdc4;
+  --secondary-btn-hover: #3bbfb6;
+  --switch-bg: #ffe66d;
+  --input-focus: #2d8cf0;
+
+  --card-width: 720px;
+  --card-height: 640px;
+  --input-width: 460px;
+  --input-height: 46px;
+  --btn-width: 180px;
+  --btn-height: 46px;
+
+  --border-width: 2.5px;
+  --shadow-offset: 6px;
+
+  --sketch-radius-1: 12px 32px 12px 32px / 32px 12px 32px 12px;
+  --sketch-radius-2: 32px 12px 32px 12px / 12px 32px 12px 32px;
+  --sketch-radius-btn: 18px 6px 18px 6px / 6px 18px 6px 18px;
+
+  font-family:
+    "Comic Sans MS", "Chalkboard SE", "Marker Felt", "Gochi Hand", sans-serif;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-sizing: border-box;
+  padding: 28px 36px 24px;
+}
+
+.doodle-toggle {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.doodle-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 28px;
+  z-index: 5;
+}
+
+.doodle-mode-text {
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    opacity 0.3s,
+    transform 0.15s;
+}
+
+.doodle-mode-text:hover {
+  transform: translateY(-1px);
+}
+
+.doodle-mode-text:focus-visible {
+  outline: 2px solid var(--input-focus);
+  outline-offset: 2px;
+}
+
+[data-theme="dark"] .doodle-mode-text {
+  color: var(--color-text-primary);
+}
+
+.doodle-toggle:not(:checked) ~ .doodle-header .doodle-signup-text {
+  opacity: 0.5;
+}
+
+.doodle-toggle:checked ~ .doodle-header .doodle-login-text {
+  opacity: 0.5;
+}
+
+.doodle-switch-label {
+  position: relative;
+  display: inline-block;
+  width: 58px;
+  height: 28px;
+  background-color: var(--switch-bg);
+  border: var(--border-width) solid var(--ink);
+  border-radius: 20px;
+  cursor: pointer;
+  box-shadow: 2px 2px 0px var(--ink);
+  transition:
+    transform 0.1s,
+    box-shadow 0.1s;
+}
+
+.doodle-switch-label:focus-visible {
+  outline: 2px solid var(--input-focus);
+  outline-offset: 3px;
+}
+
+.doodle-switch-label:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px var(--ink);
+}
+
+.doodle-switch-handle {
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  width: 19px;
+  height: 19px;
+  background-color: var(--bg-color);
+  border: var(--border-width) solid var(--ink);
+  border-radius: 50%;
+  transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.doodle-toggle:checked
+  ~ .doodle-header
+  .doodle-switch-label
+  .doodle-switch-handle {
+  transform: translateX(28px);
+}
+
+.doodle-card-scene {
+  position: relative;
+  perspective: 2000px;
+  width: min(var(--card-width), 100%);
+  height: var(--card-height);
+  z-index: 2;
+}
+
+.doodle-success-scene {
+  height: 400px;
+}
+
+.doodle-svg {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.doodle-star {
+  top: -32px;
+  left: -40px;
+  width: 64px;
+  height: 64px;
+  animation: doodle-float-star 4s ease-in-out infinite;
+}
+
+.doodle-sparkle {
+  bottom: -24px;
+  right: -28px;
+  width: 52px;
+  height: 52px;
+  animation: doodle-float-sparkle 4s ease-in-out infinite 1s;
+}
+
+.doodle-swirl {
+  top: 38px;
+  right: -36px;
+  width: 44px;
+  height: 44px;
+  animation: doodle-float-swirl 4s ease-in-out infinite 2s;
+}
+
+@keyframes doodle-float-star {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-15deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(-10deg);
+  }
+}
+
+@keyframes doodle-float-sparkle {
+  0%,
+  100% {
+    transform: translateY(0) rotate(10deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(15deg);
+  }
+}
+
+@keyframes doodle-float-swirl {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(5deg);
+  }
+}
+
+.doodle-card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
+  will-change: transform;
+}
+
+.doodle-toggle:checked ~ .doodle-card-scene .doodle-card-inner {
+  transform: rotateY(180deg);
+}
+
+.doodle-card-front,
+.doodle-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(28px, 5vw, 48px) clamp(24px, 7vw, 64px);
+  box-sizing: border-box;
+  border: var(--border-width) solid var(--ink);
+  border-radius: var(--sketch-radius-1);
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0px var(--ink);
+
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 30px,
+    rgba(0, 0, 0, 0.06) 30px,
+    rgba(0, 0, 0, 0.06) 32px
+  );
+  background-position: 0 18px;
+}
+
+.doodle-card-front {
+  background-color: var(--paper-front);
+  transform: rotateY(0deg);
+}
+
+.doodle-card-back {
+  background-color: var(--paper-back);
+  transform: rotateY(180deg);
+  border-radius: var(--sketch-radius-2);
+}
+
+.doodle-title {
+  font-size: clamp(26px, 4vw, 34px);
+  font-weight: 900;
+  color: var(--ink);
+  margin: 0 0 18px 0;
+  letter-spacing: 0.5px;
+  transform: rotate(-3deg);
+  text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.1);
+}
+
+.doodle-title-alt {
+  transform: rotate(2deg);
+  margin: 0 0 16px 0;
+}
+
+.doodle-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  align-items: center;
+}
+
+.doodle-input-wrapper {
+  position: relative;
+  width: min(var(--input-width), 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.doodle-label-row {
+  padding: 0 4px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.doodle-label {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.doodle-hint {
+  color: #555;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.doodle-input-box {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.doodle-input {
+  width: 100%;
+  height: var(--input-height);
+  padding: 6px 18px;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  background-color: var(--bg-color);
+  border: var(--border-width) solid var(--ink);
+  border-radius: var(--sketch-radius-1);
+  box-shadow: 3px 3px 0px var(--ink);
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.doodle-input-with-action {
+  padding-right: 48px;
+}
+
+.doodle-password-toggle {
+  position: absolute;
+  right: 4px;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  opacity: 0.72;
+  transition:
+    opacity 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.doodle-password-toggle:hover {
+  opacity: 1;
+  background: rgba(50, 50, 50, 0.08);
+}
+
+.doodle-password-toggle:focus-visible {
+  opacity: 1;
+  outline: 2px solid var(--input-focus);
+  outline-offset: -2px;
+}
+
+.doodle-input::placeholder {
+  color: #666;
+  opacity: 0.8;
+}
+
+.doodle-input:hover {
+  transform: translateY(-2px);
+  box-shadow: 4px 4px 0px var(--ink);
+}
+
+.doodle-input:focus,
+.doodle-input:focus-visible {
+  border: var(--border-width) solid var(--input-focus);
+  border-radius: var(--sketch-radius-2);
+  background-color: #fffdf5;
+  box-shadow: 4px 4px 0px var(--ink);
+}
+
+.doodle-input-invalid,
+.doodle-input[aria-invalid="true"] {
+  border-color: #d93838;
+}
+
+.doodle-field-error,
+.doodle-form-error {
+  padding: 0 4px;
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  color: #b82222;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.doodle-field-error svg,
+.doodle-form-error svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
+
+.doodle-form-error {
+  justify-content: center;
+  text-align: center;
+}
+
+.doodle-switch-prompt {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.doodle-switch-link {
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 900;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.doodle-switch-link:hover {
+  color: var(--input-focus);
+}
+
+.doodle-switch-link:focus-visible {
+  outline: 2px solid var(--input-focus);
+  outline-offset: 2px;
+}
+
+.doodle-btn {
+  margin: 14px 0 4px;
+  width: var(--btn-width);
+  height: var(--btn-height);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: var(--ink);
+  background-color: var(--primary-btn);
+  border: var(--border-width) solid var(--ink);
+  border-radius: var(--sketch-radius-btn);
+  box-shadow: 4px 4px 0px var(--ink);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.15s ease;
+  transform: rotate(-1deg);
+}
+
+.doodle-btn-alt {
+  background-color: var(--secondary-btn);
+  transform: rotate(1deg);
+}
+
+.doodle-btn:hover {
+  background-color: var(--primary-btn-hover);
+  color: var(--ink);
+  transform: translateY(-2px) rotate(-2deg);
+  box-shadow: 5px 5px 0px var(--ink);
+}
+
+.doodle-btn-alt:hover {
+  background-color: var(--secondary-btn-hover);
+  color: var(--ink);
+  transform: translateY(-2px) rotate(2deg);
+}
+
+.doodle-btn:active {
+  transform: translate(3px, 3px) rotate(0deg);
+  box-shadow: 0px 0px 0px var(--ink);
+}
+
+.doodle-btn:focus-visible {
+  outline: 2px solid var(--input-focus);
+  outline-offset: 3px;
+}
+
+.doodle-card-scene:hover .doodle-title {
+  animation: doodle-wiggle 0.5s ease-in-out;
+}
+
+@keyframes doodle-wiggle {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  25% {
+    transform: rotate(2deg);
+  }
+  50% {
+    transform: rotate(-4deg);
+  }
+  75% {
+    transform: rotate(1deg);
+  }
+}
+
+.doodle-success-card {
+  gap: 8px;
+  text-align: center;
+}
+
+.doodle-success-icon {
+  width: 68px;
+  height: 68px;
+  margin-bottom: 8px;
+  display: grid;
+  place-items: center;
+  border: var(--border-width) solid var(--ink);
+  border-radius: 50%;
+  background: #06d6a0;
+  color: var(--ink);
+  box-shadow: 3px 3px 0px var(--ink);
+}
+
+.doodle-success-text {
+  max-width: 30ch;
+  margin-bottom: 12px;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.doodle-btn-link {
+  background-color: var(--secondary-btn);
+}
+
+.doodle-btn-link:hover {
+  background-color: var(--secondary-btn-hover);
+}
+

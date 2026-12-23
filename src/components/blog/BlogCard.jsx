@@ -1,11 +1,7 @@
+import { formatPostDate } from "../../lib/date";
 
 function BlogCard({ id, image, category, title, description, author, date }) {
-  const formattedDate = new Intl.DateTimeFormat("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(date));
+  const formattedDate = formatPostDate(date);
   const postUrl = `/post/${encodeURIComponent(id)}`;
 
   return (

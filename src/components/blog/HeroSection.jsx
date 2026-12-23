@@ -1,4 +1,4 @@
-import heroImg from "../assets/hero.jpg";
+import heroImg from "../../assets/hero.jpg";
 
 export function HeroSection() {
   return (
@@ -33,4 +33,3 @@ export function HeroSection() {
     </main>
   );
 }
-
