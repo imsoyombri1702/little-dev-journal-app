@@ -26,7 +26,7 @@ import {
 const userLinks = [
   { label: "Profile", href: "/profile", Icon: UserRound },
   { label: "Reset password", href: "/reset-password", Icon: KeyRound },
-  { label: "Admin panel", href: "/admin", Icon: LayoutDashboard },
+  { label: "Admin panel", href: "/admin/articles", Icon: LayoutDashboard },
 ];
 
 export function NavBar({ account, onAccountUpdated, onLogout, onNavigate }) {
