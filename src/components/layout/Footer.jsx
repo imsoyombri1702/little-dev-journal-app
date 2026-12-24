@@ -6,13 +6,13 @@ export function Footer() {
       <div className="footer-contact">
         <span className="footer-label">Get in touch</span>
         <div className="footer-socials">
-          <a href="#" className="footer-social-link" aria-label="LinkedIn">
+          <a href="#" className="footer-social-link">
             <BriefcaseBusiness size={24} />
           </a>
-          <a href="#" className="footer-social-link" aria-label="GitHub">
+          <a href="#" className="footer-social-link">
             <CodeXml size={24} />
           </a>
-          <a href="#" className="footer-social-link" aria-label="Email">
+          <a href="#" className="footer-social-link">
             <Mail size={24} />
           </a>
         </div>

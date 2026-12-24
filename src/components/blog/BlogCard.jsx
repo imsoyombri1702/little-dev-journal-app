@@ -6,7 +6,7 @@ function BlogCard({ id, image, category, title, description, author, date }) {
 
   return (
     <article className="blog-card">
-      <a href={postUrl} className="blog-card-image" aria-label={`Read ${title}`}>
+      <a href={postUrl} className="blog-card-image">
         <img className="blog-card-photo" src={image} alt={title} />
       </a>
       <div className="blog-card-content">

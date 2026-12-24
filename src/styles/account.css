@@ -1,4 +1,4 @@
-﻿/* Account & Admin pages */
+/* Account & Admin pages */
 .account-page {
   width: min(var(--container-max-width), calc(100% - 240px));
   margin: 48px auto 0;
@@ -209,7 +209,7 @@
   box-shadow: 4px 4px 0px var(--ink);
 }
 
-.account-input[aria-invalid="true"] {
+.account-input-invalid {
   border-color: #d93838;
 }
 

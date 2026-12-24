@@ -16,8 +16,8 @@ export function ConfirmDialog({
         <AlertDialog.Backdrop className="login-dialog-backdrop" />
         <AlertDialog.Viewport className="login-dialog-viewport">
           <AlertDialog.Popup className="login-dialog account-confirm-dialog">
-            <AlertDialog.Close className="login-dialog-close" aria-label="Cancel">
-              <X aria-hidden="true" />
+            <AlertDialog.Close className="login-dialog-close">
+              <X />
             </AlertDialog.Close>
             <AlertDialog.Title className="login-dialog-title">
               {title}

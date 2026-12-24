@@ -1,4 +1,4 @@
-﻿/* Page layout */
+/* Page layout */
 .page {
   width: min(var(--container-max-width), calc(100% - var(--spacing-2xl)));
   margin: var(--spacing-xl) auto;
@@ -193,18 +193,6 @@
   background: var(--doodle-coral-hover);
   color: var(--ink);
   transform: translateY(-2px) rotate(2deg);
-}
-
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  clip-path: inset(50%);
 }
 
 /* Footer */

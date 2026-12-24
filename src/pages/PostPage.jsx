@@ -65,7 +65,7 @@ function PostPage({ postId }) {
 
   if (requestState.status === "loading") {
     return (
-      <main className="post-state" role="status">
+      <main className="post-state">
         Loading article...
       </main>
     );
@@ -77,7 +77,7 @@ function PostPage({ postId }) {
 
   if (requestState.status === "error") {
     return (
-      <main className="post-state" role="alert">
+      <main className="post-state">
         <p>{requestState.error}</p>
         <button
           className="button button-dark"
@@ -158,7 +158,7 @@ function PostPage({ postId }) {
             </div>
           </div>
 
-          <aside className="post-author-card" aria-label="About the author">
+          <aside className="post-author-card">
             <div className="post-author-card-heading">
               <img
                 className="blog-card-avatar"
@@ -181,15 +181,14 @@ function PostPage({ postId }) {
             </p>
           </aside>
 
-          <section className="post-engagement" aria-label="Article reactions">
+          <section className="post-engagement">
             <div className="post-actions">
               <button
                 className="post-action-button"
                 type="button"
                 onClick={promptLogin}
-                aria-label={`Like this article. ${post.likes ?? 0} likes`}
               >
-                <Heart aria-hidden="true" />
+                <Heart />
                 <span>{post.likes ?? 0}</span>
               </button>
               <div className="post-share-actions">
@@ -198,17 +197,13 @@ function PostPage({ postId }) {
                   type="button"
                   onClick={copyArticleLink}
                 >
-                  <Copy aria-hidden="true" />
+                  <Copy />
                   <span className="post-share-copy-desktop-label">Copy</span>
                   <span className="post-share-copy-mobile-label">
                     Copy link
                   </span>
                 </button>
-                <div
-                  className="post-share-links"
-                  role="group"
-                  aria-label="Share article"
-                >
+                <div className="post-share-links">
                   {shareLinks.map((link) => (
                     <a
                       className="post-share-link"
@@ -216,7 +211,6 @@ function PostPage({ postId }) {
                       key={link.label}
                       target="_blank"
                       rel="noreferrer"
-                      aria-label={`Share on ${link.label}`}
                     >
                       {link.text}
                     </a>
@@ -233,7 +227,6 @@ function PostPage({ postId }) {
               >
                 <textarea
                   className="post-comment-field"
-                  aria-label="Your comment"
                   placeholder="What are your thoughts?"
                   rows={3}
                   readOnly
@@ -256,11 +249,8 @@ function PostPage({ postId }) {
           <AlertDialog.Backdrop className="login-dialog-backdrop" />
           <AlertDialog.Viewport className="login-dialog-viewport">
             <AlertDialog.Popup className="login-dialog">
-              <AlertDialog.Close
-                className="login-dialog-close"
-                aria-label="Close dialog"
-              >
-                <X aria-hidden="true" />
+              <AlertDialog.Close className="login-dialog-close">
+                <X />
               </AlertDialog.Close>
               <AlertDialog.Title className="login-dialog-title">
                 Log in to continue

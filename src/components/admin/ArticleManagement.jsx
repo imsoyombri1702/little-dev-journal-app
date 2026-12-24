@@ -58,7 +58,7 @@ export function ArticleManagement({ onNavigate }) {
             handleClientNavClick(event, "/admin/articles/new", onNavigate)
           }
         >
-          <Plus size={18} aria-hidden="true" />
+          <Plus size={18} />
           Create article
         </a>
       </header>
@@ -78,7 +78,7 @@ export function ArticleManagement({ onNavigate }) {
                 placeholder="Search by title"
                 onChange={(event) => setQuery(event.target.value)}
               />
-              <Search size={18} aria-hidden="true" />
+              <Search size={18} />
             </div>
           </div>
 
@@ -118,7 +118,7 @@ export function ArticleManagement({ onNavigate }) {
           </div>
         </div>
 
-        <p className="admin-result-count" role="status">
+        <p className="admin-result-count">
           {filtered.length} {filtered.length === 1 ? "article" : "articles"}
         </p>
 
@@ -178,7 +178,6 @@ export function ArticleManagement({ onNavigate }) {
                         <a
                           className="account-button account-icon-button"
                           href={`/admin/articles/${article.id}/edit`}
-                          aria-label={`Edit ${article.title}`}
                           onClick={(event) =>
                             handleClientNavClick(
                               event,
@@ -187,16 +186,15 @@ export function ArticleManagement({ onNavigate }) {
                             )
                           }
                         >
-                          <Pencil size={16} aria-hidden="true" />
+                          <Pencil size={16} />
                           Edit
                         </a>
                         <button
                           className="account-button account-icon-button account-danger"
                           type="button"
-                          aria-label={`Delete ${article.title}`}
                           onClick={() => setPendingDelete(article)}
                         >
-                          <Trash2 size={16} aria-hidden="true" />
+                          <Trash2 size={16} />
                           Delete
                         </button>
                       </div>

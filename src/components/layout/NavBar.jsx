@@ -64,15 +64,10 @@ export function NavBar({ account, onAccountUpdated, onLogout, onNavigate }) {
       {account ? (
         <div className="nav-user-area">
           <DropdownMenu>
-            <DropdownMenuTrigger
-              className="nav-icon-button nav-notif-trigger"
-              aria-label={`Notifications${
-                unreadCount > 0 ? `, ${unreadCount} unread` : ""
-              }`}
-            >
-              <Bell size={20} aria-hidden="true" />
+            <DropdownMenuTrigger className="nav-icon-button nav-notif-trigger">
+              <Bell size={20} />
               {unreadCount > 0 && (
-                <span className="nav-notif-badge" aria-hidden="true">
+                <span className="nav-notif-badge">
                   {unreadCount > 9 ? "9+" : unreadCount}
                 </span>
               )}
@@ -114,10 +109,7 @@ export function NavBar({ account, onAccountUpdated, onLogout, onNavigate }) {
                           {notification.title}
                         </span>
                         {!notification.read && (
-                          <span
-                            className="nav-notif-dot"
-                            aria-label="Unread"
-                          />
+                          <span className="nav-notif-dot" />
                         )}
                       </span>
                       <span className="nav-notif-item-message">
@@ -135,17 +127,14 @@ export function NavBar({ account, onAccountUpdated, onLogout, onNavigate }) {
 
           <div className="nav-account-desktop">
             <DropdownMenu>
-              <DropdownMenuTrigger
-                className="nav-account-trigger"
-                aria-label="Open account menu"
-              >
+              <DropdownMenuTrigger className="nav-account-trigger">
                 <img
                   className="nav-account-avatar"
                   src={account.profileImage || defaultAvatar}
                   alt=""
                 />
                 <span className="nav-account-name">{account.fullName}</span>
-                <ChevronDown size={16} aria-hidden="true" />
+                <ChevronDown size={16} />
               </DropdownMenuTrigger>
               <DropdownMenuContent className="nav-dropdown-content nav-account-menu">
                 <div className="nav-account-summary">
@@ -163,7 +152,7 @@ export function NavBar({ account, onAccountUpdated, onLogout, onNavigate }) {
                       />
                     }
                   >
-                    <Icon size={17} aria-hidden="true" />
+                    <Icon size={17} />
                     <span>{label}</span>
                   </DropdownMenuItem>
                 ))}
@@ -172,7 +161,7 @@ export function NavBar({ account, onAccountUpdated, onLogout, onNavigate }) {
                   className="nav-dropdown-item nav-dropdown-logout"
                   onClick={() => onLogout?.()}
                 >
-                  <LogOut size={17} aria-hidden="true" />
+                  <LogOut size={17} />
                   <span>Log out</span>
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -181,8 +170,8 @@ export function NavBar({ account, onAccountUpdated, onLogout, onNavigate }) {
 
           <div className="mobile-account-menu">
             <DropdownMenu>
-              <DropdownMenuTrigger aria-label="Open account menu">
-                <MenuIcon aria-hidden="true" />
+              <DropdownMenuTrigger>
+                <MenuIcon />
               </DropdownMenuTrigger>
               <DropdownMenuContent>
                 <div className="mobile-account-summary">
@@ -207,7 +196,7 @@ export function NavBar({ account, onAccountUpdated, onLogout, onNavigate }) {
                       />
                     }
                   >
-                    <Icon size={20} aria-hidden="true" />
+                    <Icon size={20} />
                     <span>{label}</span>
                   </DropdownMenuItem>
                 ))}
@@ -215,7 +204,7 @@ export function NavBar({ account, onAccountUpdated, onLogout, onNavigate }) {
                   className="button button-dark mobile-account-link"
                   onClick={() => onLogout?.()}
                 >
-                  <LogOut size={20} aria-hidden="true" />
+                  <LogOut size={20} />
                   <span>Log out</span>
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -242,8 +231,8 @@ export function NavBar({ account, onAccountUpdated, onLogout, onNavigate }) {
           </div>
           <div className="mobile-account-menu">
             <DropdownMenu>
-              <DropdownMenuTrigger aria-label="Open login and sign up menu">
-                <MenuIcon aria-hidden="true" />
+              <DropdownMenuTrigger>
+                <MenuIcon />
               </DropdownMenuTrigger>
               <DropdownMenuContent>
                 <DropdownMenuItem

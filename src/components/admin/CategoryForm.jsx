@@ -82,17 +82,15 @@ export function CategoryForm({ mode, categoryId, onNavigate }) {
             </label>
             <input
               id="category-name"
-              className="account-input"
+              className={`account-input${error ? " account-input-invalid" : ""}`}
               value={name}
-              aria-invalid={Boolean(error)}
-              aria-describedby={error ? "category-name-error" : undefined}
               onChange={(event) => {
                 setName(event.target.value);
                 setError("");
               }}
             />
             {error && (
-              <p className="account-field-error" id="category-name-error" role="alert">
+              <p className="account-field-error">
                 {error}
               </p>
             )}

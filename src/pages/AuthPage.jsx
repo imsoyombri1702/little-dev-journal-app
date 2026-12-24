@@ -40,7 +40,7 @@ function getFieldError(name, rawValue, isSignup) {
 
 function focusFirstInvalid(formElement) {
   requestAnimationFrame(() => {
-    formElement?.querySelector('[aria-invalid="true"]')?.focus();
+    formElement?.querySelector(".doodle-input-invalid")?.focus();
   });
 }
 
@@ -55,7 +55,6 @@ function DoodleDecorations() {
         strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
-        aria-hidden="true"
       >
         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
       </svg>
@@ -65,7 +64,6 @@ function DoodleDecorations() {
         fill="#06d6a0"
         stroke="var(--ink)"
         strokeWidth="1.5"
-        aria-hidden="true"
       >
         <path d="M12 2 Q12 12 22 12 Q12 12 12 22 Q12 12 2 12 Q12 12 12 2 Z" />
       </svg>
@@ -76,7 +74,6 @@ function DoodleDecorations() {
         stroke="var(--ink)"
         strokeWidth="1.5"
         strokeLinecap="round"
-        aria-hidden="true"
       >
         <path d="M3 12 C 3 5 10 5 16 5 C 20 5 21 9 18 12 C 15 15 10 13 12 9 C 14 5 22 9 21 16" />
       </svg>
@@ -98,10 +95,6 @@ function DoodleField({
   onBlur,
   endAction,
 }) {
-  const describedBy = [hint ? `${id}-hint` : null, error ? `${id}-error` : null]
-    .filter(Boolean)
-    .join(" ");
-
   return (
     <div className="doodle-input-wrapper">
       <div className="doodle-label-row">
@@ -109,7 +102,7 @@ function DoodleField({
           {label}
         </label>
         {hint && (
-          <span className="doodle-hint" id={`${id}-hint`}>
+          <span className="doodle-hint">
             {hint}
           </span>
         )}
@@ -125,16 +118,14 @@ function DoodleField({
           placeholder={placeholder}
           value={value}
           autoComplete={autoComplete}
-          aria-invalid={Boolean(error)}
-          aria-describedby={describedBy || undefined}
           onChange={onChange}
           onBlur={onBlur}
         />
         {endAction}
       </div>
       {error && (
-        <p className="doodle-field-error" id={`${id}-error`} role="alert">
-          <AlertCircle size={13} strokeWidth={2.2} aria-hidden="true" />
+        <p className="doodle-field-error">
+          <AlertCircle size={13} strokeWidth={2.2} />
           <span>{error}</span>
         </p>
       )}
@@ -149,7 +140,7 @@ function AuthSuccessPage({ onNavigate }) {
         <div className="doodle-card-scene doodle-success-scene">
           <DoodleDecorations />
           <section className="doodle-card-front doodle-success-card">
-            <span className="doodle-success-icon" aria-hidden="true">
+            <span className="doodle-success-icon">
               <Check size={34} strokeWidth={2.75} />
             </span>
             <h1 className="doodle-title">Registration success</h1>
@@ -354,14 +345,12 @@ function AuthPage({ mode, onNavigate }) {
           className="doodle-toggle"
           checked={isSignup}
           onChange={(event) => handleModeToggle(event.target.checked)}
-          aria-label="Toggle Login and Sign up"
         />
 
         <div className="doodle-header">
           <button
             type="button"
             className="doodle-mode-text doodle-login-text"
-            aria-pressed={!isSignup}
             onClick={() => handleModeToggle(false)}
           >
             Log in
@@ -369,7 +358,6 @@ function AuthPage({ mode, onNavigate }) {
           <label
             className="doodle-switch-label"
             htmlFor="doodle-flip"
-            tabIndex={0}
             onKeyDown={handleSwitchKeyDown}
           >
             <span className="doodle-switch-handle" />
@@ -377,7 +365,6 @@ function AuthPage({ mode, onNavigate }) {
           <button
             type="button"
             className="doodle-mode-text doodle-signup-text"
-            aria-pressed={isSignup}
             onClick={() => handleModeToggle(true)}
           >
             Sign up
@@ -428,12 +415,8 @@ function AuthPage({ mode, onNavigate }) {
                   }
                 />
                 {loginFormError && (
-                  <p className="doodle-form-error" role="alert">
-                    <AlertCircle
-                      size={14}
-                      strokeWidth={2.2}
-                      aria-hidden="true"
-                    />
+                  <p className="doodle-form-error">
+                    <AlertCircle size={14} strokeWidth={2.2} />
                     <span>{loginFormError}</span>
                   </p>
                 )}
@@ -520,12 +503,8 @@ function AuthPage({ mode, onNavigate }) {
                   }
                 />
                 {signupFormError && (
-                  <p className="doodle-form-error" role="alert">
-                    <AlertCircle
-                      size={14}
-                      strokeWidth={2.2}
-                      aria-hidden="true"
-                    />
+                  <p className="doodle-form-error">
+                    <AlertCircle size={14} strokeWidth={2.2} />
                     <span>{signupFormError}</span>
                   </p>
                 )}

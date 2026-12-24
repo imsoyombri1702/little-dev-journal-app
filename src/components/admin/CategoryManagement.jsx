@@ -50,7 +50,7 @@ export function CategoryManagement({ onNavigate }) {
             handleClientNavClick(event, "/admin/categories/new", onNavigate)
           }
         >
-          <Plus size={18} aria-hidden="true" />
+          <Plus size={18} />
           Create category
         </a>
       </header>
@@ -69,11 +69,11 @@ export function CategoryManagement({ onNavigate }) {
               placeholder="Search by name"
               onChange={(event) => setQuery(event.target.value)}
             />
-            <Search size={18} aria-hidden="true" />
+            <Search size={18} />
           </div>
         </div>
 
-        <p className="admin-result-count" role="status">
+        <p className="admin-result-count">
           {filtered.length} {filtered.length === 1 ? "category" : "categories"}
         </p>
 
@@ -99,7 +99,6 @@ export function CategoryManagement({ onNavigate }) {
                         <a
                           className="account-button account-icon-button"
                           href={`/admin/categories/${category.id}/edit`}
-                          aria-label={`Edit ${category.name}`}
                           onClick={(event) =>
                             handleClientNavClick(
                               event,
@@ -108,16 +107,15 @@ export function CategoryManagement({ onNavigate }) {
                             )
                           }
                         >
-                          <Pencil size={16} aria-hidden="true" />
+                          <Pencil size={16} />
                           Edit
                         </a>
                         <button
                           className="account-button account-icon-button account-danger"
                           type="button"
-                          aria-label={`Delete ${category.name}`}
                           onClick={() => setPendingDelete(category)}
                         >
-                          <Trash2 size={16} aria-hidden="true" />
+                          <Trash2 size={16} />
                           Delete
                         </button>
                       </div>
