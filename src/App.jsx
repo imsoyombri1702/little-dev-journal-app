@@ -4,6 +4,7 @@ import "./styles/layout.css";
 import "./styles/auth.css";
 import "./styles/blog.css";
 import "./styles/account.css";
+import "./styles/admin.css";
 import "./styles/responsive.css";
 import { Footer } from "./components/layout/Footer";
 import { NavBar } from "./components/layout/NavBar";
@@ -15,6 +16,48 @@ import AuthPage from "./pages/AuthPage";
 import HomePage from "./pages/HomePage";
 import NotFoundPage from "./pages/NotFoundPage";
 import PostPage from "./pages/PostPage";
+
+function resolveAdminView(pathname) {
+  if (pathname === "/admin" || pathname === "/admin/articles") {
+    return { name: "articles", section: "articles" };
+  }
+  if (pathname === "/admin/articles/new") {
+    return { name: "article-form", section: "articles", mode: "create" };
+  }
+
+  const articleEdit = pathname.match(/^\/admin\/articles\/([^/]+)\/edit$/);
+  if (articleEdit) {
+    return {
+      name: "article-form",
+      section: "articles",
+      mode: "edit",
+      id: decodeURIComponent(articleEdit[1]),
+    };
+  }
+
+  if (pathname === "/admin/categories") {
+    return { name: "categories", section: "categories" };
+  }
+  if (pathname === "/admin/categories/new") {
+    return { name: "category-form", section: "categories", mode: "create" };
+  }
+
+  const categoryEdit = pathname.match(/^\/admin\/categories\/([^/]+)\/edit$/);
+  if (categoryEdit) {
+    return {
+      name: "category-form",
+      section: "categories",
+      mode: "edit",
+      id: decodeURIComponent(categoryEdit[1]),
+    };
+  }
+
+  if (pathname === "/admin/notifications") {
+    return { name: "notifications", section: "notifications" };
+  }
+
+  return null;
+}
 
 function readSafeAccount() {
   try {
@@ -94,7 +137,7 @@ function App() {
     "/profile": "profile",
     "/reset-password": "password",
   }[pathname];
-  const isAdminPage = pathname === "/admin";
+  const adminView = resolveAdminView(pathname);
   const isAuthFormPage = authMode === "login" || authMode === "signup";
 
   return (
@@ -122,9 +165,14 @@ function App() {
         ) : (
           <AuthRequiredPage onNavigate={navigate} />
         )
-      ) : isAdminPage ? (
+      ) : adminView ? (
         currentAccount ? (
-          <AdminPanelPage account={currentAccount} onNavigate={navigate} />
+          <AdminPanelPage
+            view={adminView}
+            account={currentAccount}
+            onAccountUpdated={refreshAccount}
+            onNavigate={navigate}
+          />
         ) : (
           <AuthRequiredPage onNavigate={navigate} />
         )

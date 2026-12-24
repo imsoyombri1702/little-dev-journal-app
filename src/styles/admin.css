@@ -1,0 +1,224 @@
+.admin-page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.admin-toolbar {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.admin-filter {
+  display: grid;
+  gap: 5px;
+  min-width: 180px;
+}
+
+.admin-search {
+  flex: 1 1 240px;
+}
+
+.admin-search-box {
+  position: relative;
+}
+
+.admin-search-box .account-input {
+  padding-right: 42px;
+}
+
+.admin-search-box svg {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  color: var(--ink);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.admin-result-count {
+  margin-top: 16px;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.admin-empty {
+  margin-top: 16px;
+  padding: 28px 16px;
+  border: 2px dashed rgba(50, 50, 50, 0.35);
+  border-radius: var(--sketch-radius-1);
+  color: var(--ink);
+  font-weight: 700;
+  text-align: center;
+}
+
+.admin-article-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 220px;
+}
+
+.admin-article-cell strong,
+.admin-article-author {
+  display: block;
+}
+
+.admin-article-author {
+  margin-top: 2px;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-thumb {
+  width: 72px;
+  height: 52px;
+  flex: 0 0 auto;
+  border: var(--doodle-border-thin);
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--color-surface);
+}
+
+.admin-thumb-empty {
+  display: grid;
+  place-items: center;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.admin-badge.is-draft {
+  background: var(--paper-yellow);
+}
+
+.admin-badge.is-published {
+  background: var(--doodle-green);
+}
+
+.admin-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.account-icon-button {
+  min-height: 40px;
+  padding: 0 12px;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.account-danger {
+  background: var(--doodle-coral);
+  color: var(--ink);
+}
+
+.account-danger:hover {
+  background: var(--doodle-coral-hover);
+}
+
+.account-textarea {
+  height: auto;
+  min-height: 180px;
+  padding: 12px 16px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.account-textarea-short {
+  min-height: 96px;
+}
+
+.admin-thumb-editor {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.admin-thumb-preview {
+  width: 160px;
+  height: 108px;
+}
+
+.admin-notice-list {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-notice {
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  border: var(--doodle-border-thin);
+  border-radius: var(--sketch-radius-1);
+  background: var(--color-surface);
+  box-shadow: 3px 3px 0px var(--ink);
+}
+
+.admin-notice.is-unread {
+  background: var(--paper-yellow);
+}
+
+.admin-notice h2 {
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.admin-notice p {
+  margin-top: 4px;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.admin-notice time {
+  display: block;
+  margin-top: 6px;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+select.account-input {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%),
+    linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+  background-position:
+    calc(100% - 18px) 20px,
+    calc(100% - 12px) 20px;
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 36px;
+}
+
+@media (max-width: 760px) {
+  .admin-page-header {
+    align-items: stretch;
+  }
+
+  .admin-filter,
+  .admin-search {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .admin-notice {
+    align-items: stretch;
+  }
+}

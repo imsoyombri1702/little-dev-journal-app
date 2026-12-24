@@ -1,27 +1,45 @@
-import { KeyRound, LayoutDashboard, UserRound } from "lucide-react";
+import {
+  Bell,
+  FileText,
+  KeyRound,
+  Tags,
+  UserRound,
+} from "lucide-react";
 import { handleClientNavClick } from "../../lib/navigation";
 
 const sidebarLinks = [
+  {
+    id: "articles",
+    label: "Article management",
+    href: "/admin/articles",
+    Icon: FileText,
+  },
+  {
+    id: "categories",
+    label: "Category management",
+    href: "/admin/categories",
+    Icon: Tags,
+  },
   { id: "profile", label: "Profile", href: "/profile", Icon: UserRound },
+  {
+    id: "notifications",
+    label: "Notification",
+    href: "/admin/notifications",
+    Icon: Bell,
+  },
   {
     id: "password",
     label: "Reset password",
     href: "/reset-password",
     Icon: KeyRound,
   },
-  {
-    id: "admin",
-    label: "Admin panel",
-    href: "/admin",
-    Icon: LayoutDashboard,
-  },
 ];
 
 export function AccountSidebar({ section, onNavigate }) {
   return (
     <aside className="account-sidebar">
-      <h2 className="account-sidebar-title">Your account</h2>
-      <nav className="account-sidebar-nav" aria-label="Account settings">
+      <h2 className="account-sidebar-title">Admin</h2>
+      <nav className="account-sidebar-nav" aria-label="Admin">
         {sidebarLinks.map(({ id, label, href, Icon }) => (
           <a
             key={id}

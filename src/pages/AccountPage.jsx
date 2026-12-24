@@ -457,7 +457,7 @@ function PasswordSettings({ onAccountUpdated, onNavigate }) {
                   type="button"
                   onClick={handleConfirmChange}
                 >
-                  Confirm change
+                  Reset
                 </button>
               </div>
             </AlertDialog.Popup>
