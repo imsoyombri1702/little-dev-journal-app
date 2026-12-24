@@ -39,16 +39,15 @@ export function AccountSidebar({ section, onNavigate }) {
   return (
     <aside className="account-sidebar">
       <h2 className="account-sidebar-title">Admin</h2>
-      <nav className="account-sidebar-nav" aria-label="Admin">
+      <nav className="account-sidebar-nav">
         {sidebarLinks.map(({ id, label, href, Icon }) => (
           <a
             key={id}
             className={`account-sidebar-link${section === id ? " is-active" : ""}`}
             href={href}
-            aria-current={section === id ? "page" : undefined}
             onClick={(event) => handleClientNavClick(event, href, onNavigate)}
           >
-            <Icon size={18} aria-hidden="true" />
+            <Icon size={18} />
             <span>{label}</span>
           </a>
         ))}

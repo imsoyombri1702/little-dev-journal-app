@@ -1,4 +1,4 @@
-﻿/* Hero */
+/* Hero */
 .hero {
   width: min(var(--container-max-width), calc(100% - 240px));
   margin: 56px auto 0;
@@ -257,14 +257,18 @@
 }
 
 .article-search-result {
+  width: 100%;
   padding: 10px 12px;
   display: block;
   border: 2px solid transparent;
   border-radius: var(--sketch-radius-btn);
+  background: transparent;
   color: var(--ink);
   font-size: 14px;
   font-weight: 700;
   line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
 }
 
 .article-search-result:hover,
@@ -548,10 +552,23 @@
 .article-view-more {
   width: fit-content;
   margin: 32px auto 0;
-  display: block;
-  color: var(--ink);
-  font-size: 15px;
-  font-weight: 900;
+  display: flex;
+  cursor: pointer;
+}
+
+.article-view-more:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  transform: rotate(-1deg);
+  box-shadow: 4px 4px 0px var(--ink);
+}
+
+.article-load-more-error {
+  margin-top: 16px;
+  color: #b82222;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
 }
 
 /* Article detail */

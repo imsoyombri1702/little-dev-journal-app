@@ -21,8 +21,6 @@ function AccountField({
   onChange,
   endAction,
 }) {
-  const errorId = `${id}-error`;
-
   return (
     <div className="account-field">
       <label className="account-label" htmlFor={id}>
@@ -30,20 +28,18 @@ function AccountField({
       </label>
       <div className="account-input-box">
         <input
-          className={`account-input${endAction ? " account-input-with-action" : ""}`}
+          className={`account-input${error ? " account-input-invalid" : ""}${endAction ? " account-input-with-action" : ""}`}
           id={id}
           name={name}
           type={type}
           value={value}
           autoComplete={autoComplete}
-          aria-invalid={Boolean(error)}
-          aria-describedby={error ? errorId : undefined}
           onChange={onChange}
         />
         {endAction}
       </div>
       {error && (
-        <p className="account-field-error" id={errorId} role="alert">
+        <p className="account-field-error">
           {error}
         </p>
       )}
@@ -123,7 +119,7 @@ function ProfileSettings({ account, onAccountUpdated, onNavigate }) {
 
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
-      formRef.current?.querySelector('[aria-invalid="true"]')?.focus();
+      formRef.current?.querySelector(".account-input-invalid")?.focus();
       return;
     }
 
@@ -132,7 +128,7 @@ function ProfileSettings({ account, onAccountUpdated, onNavigate }) {
 
       if (result.status === "duplicate") {
         setErrors(result.errors);
-        formRef.current?.querySelector('[aria-invalid="true"]')?.focus();
+        formRef.current?.querySelector(".account-input-invalid")?.focus();
         toast.error("That email or username is already in use.");
         return;
       }
@@ -170,11 +166,10 @@ function ProfileSettings({ account, onAccountUpdated, onNavigate }) {
             <div className="account-photo-controls">
               <span className="account-label">Profile photo</span>
               <input
-                className="visually-hidden"
+                hidden
                 id="profile-image"
                 type="file"
                 accept="image/*"
-                aria-describedby="profile-image-help"
                 onChange={handleImageChange}
               />
               <div className="account-photo-actions">
@@ -182,7 +177,7 @@ function ProfileSettings({ account, onAccountUpdated, onNavigate }) {
                   className="account-button account-upload-button"
                   htmlFor="profile-image"
                 >
-                  <Camera size={17} aria-hidden="true" />
+                  <Camera size={17} />
                   <span>
                     {values.profileImage ? "Change photo" : "Upload photo"}
                   </span>
@@ -208,7 +203,7 @@ function ProfileSettings({ account, onAccountUpdated, onNavigate }) {
                 PNG, JPG, or another image format up to 1 MB.
               </p>
               {photoError && (
-                <p className="account-field-error" role="alert">
+                <p className="account-field-error">
                   {photoError}
                 </p>
               )}
@@ -247,8 +242,8 @@ function ProfileSettings({ account, onAccountUpdated, onNavigate }) {
           </div>
 
           {saveMessage && (
-            <p className="account-save-status" role="status">
-              <CheckCircle2 size={18} aria-hidden="true" />
+            <p className="account-save-status">
+              <CheckCircle2 size={18} />
               <span>{saveMessage}</span>
             </p>
           )}
@@ -312,7 +307,7 @@ function PasswordSettings({ onAccountUpdated, onNavigate }) {
 
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
-      formRef.current?.querySelector('[aria-invalid="true"]')?.focus();
+      formRef.current?.querySelector(".account-input-invalid")?.focus();
       return;
     }
 
@@ -333,7 +328,7 @@ function PasswordSettings({ onAccountUpdated, onNavigate }) {
         }));
         setIsConfirmOpen(false);
         toast.error("Your current password is incorrect.");
-        formRef.current?.querySelector('[aria-invalid="true"]')?.focus();
+        formRef.current?.querySelector(".account-input-invalid")?.focus();
         return;
       }
 
@@ -436,11 +431,8 @@ function PasswordSettings({ onAccountUpdated, onNavigate }) {
           <AlertDialog.Backdrop className="login-dialog-backdrop" />
           <AlertDialog.Viewport className="login-dialog-viewport">
             <AlertDialog.Popup className="login-dialog account-confirm-dialog">
-              <AlertDialog.Close
-                className="login-dialog-close"
-                aria-label="Cancel password change"
-              >
-                <X aria-hidden="true" />
+              <AlertDialog.Close className="login-dialog-close">
+                <X />
               </AlertDialog.Close>
               <AlertDialog.Title className="login-dialog-title">
                 Change your password?

@@ -82,7 +82,7 @@ export function ArticleForm({ mode, articleId, account, onNavigate }) {
 
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
-      event.currentTarget.querySelector('[aria-invalid="true"]')?.focus();
+      event.currentTarget.querySelector(".account-input-invalid")?.focus();
       return;
     }
 
@@ -146,14 +146,12 @@ export function ArticleForm({ mode, articleId, account, onNavigate }) {
             </label>
             <input
               id="article-title"
-              className="account-input"
+              className={`account-input${errors.title ? " account-input-invalid" : ""}`}
               value={values.title}
-              aria-invalid={Boolean(errors.title)}
-              aria-describedby={errors.title ? "article-title-error" : undefined}
               onChange={(event) => updateField("title", event.target.value)}
             />
             {errors.title && (
-              <p className="account-field-error" id="article-title-error" role="alert">
+              <p className="account-field-error">
                 {errors.title}
               </p>
             )}
@@ -165,12 +163,8 @@ export function ArticleForm({ mode, articleId, account, onNavigate }) {
             </label>
             <select
               id="article-category-field"
-              className="account-input"
+              className={`account-input${errors.category ? " account-input-invalid" : ""}`}
               value={values.category}
-              aria-invalid={Boolean(errors.category)}
-              aria-describedby={
-                errors.category ? "article-category-error" : undefined
-              }
               onChange={(event) => updateField("category", event.target.value)}
             >
               {categories.length === 0 && (
@@ -187,11 +181,7 @@ export function ArticleForm({ mode, articleId, account, onNavigate }) {
               ))}
             </select>
             {errors.category && (
-              <p
-                className="account-field-error"
-                id="article-category-error"
-                role="alert"
-              >
+              <p className="account-field-error">
                 {errors.category}
               </p>
             )}
@@ -209,7 +199,7 @@ export function ArticleForm({ mode, articleId, account, onNavigate }) {
               )}
               <div className="account-photo-controls">
                 <input
-                  className="visually-hidden"
+                  hidden
                   id="article-thumbnail"
                   type="file"
                   accept="image/*"
@@ -220,7 +210,7 @@ export function ArticleForm({ mode, articleId, account, onNavigate }) {
                     className="account-button account-upload-button"
                     htmlFor="article-thumbnail"
                   >
-                    <ImagePlus size={17} aria-hidden="true" />
+                    <ImagePlus size={17} />
                     {values.image ? "Change thumbnail" : "Upload thumbnail"}
                   </label>
                   {values.image && (
@@ -244,20 +234,12 @@ export function ArticleForm({ mode, articleId, account, onNavigate }) {
             </label>
             <textarea
               id="article-description"
-              className="account-input account-textarea account-textarea-short"
+              className={`account-input account-textarea account-textarea-short${errors.description ? " account-input-invalid" : ""}`}
               value={values.description}
-              aria-invalid={Boolean(errors.description)}
-              aria-describedby={
-                errors.description ? "article-description-error" : undefined
-              }
               onChange={(event) => updateField("description", event.target.value)}
             />
             {errors.description && (
-              <p
-                className="account-field-error"
-                id="article-description-error"
-                role="alert"
-              >
+              <p className="account-field-error">
                 {errors.description}
               </p>
             )}
@@ -269,14 +251,12 @@ export function ArticleForm({ mode, articleId, account, onNavigate }) {
             </label>
             <textarea
               id="article-content"
-              className="account-input account-textarea"
+              className={`account-input account-textarea${errors.content ? " account-input-invalid" : ""}`}
               value={values.content}
-              aria-invalid={Boolean(errors.content)}
-              aria-describedby={errors.content ? "article-content-error" : undefined}
               onChange={(event) => updateField("content", event.target.value)}
             />
             {errors.content && (
-              <p className="account-field-error" id="article-content-error" role="alert">
+              <p className="account-field-error">
                 {errors.content}
               </p>
             )}

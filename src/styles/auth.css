@@ -1,4 +1,4 @@
-﻿/*
+/*
 From Uiverse.io by mamyapro123 - https://uiverse.io/mamyapro123/curvy-bear-51
 MIT License, Copyright (c) mamyapro123 (Hari Bro)
 */
@@ -396,8 +396,7 @@ MIT License, Copyright (c) mamyapro123 (Hari Bro)
   box-shadow: 4px 4px 0px var(--ink);
 }
 
-.doodle-input-invalid,
-.doodle-input[aria-invalid="true"] {
+.doodle-input-invalid {
   border-color: #d93838;
 }
 
